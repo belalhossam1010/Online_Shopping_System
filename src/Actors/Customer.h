@@ -1,8 +1,9 @@
 #pragma once
 #include <string>
+#include "User.h"
 using namespace std;
 
-class Customer {
+class Customer : public User{
 private:
     string phone;
     string address;
@@ -16,4 +17,7 @@ public:
 
     string getAddress() const;
     void setAddress(string address_);
-};
+
+    bool isValidPhone() const;
+    void displayInfo() const override;
+}; 

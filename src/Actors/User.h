@@ -11,6 +11,7 @@ protected:
 
 public:
     User();
+    virtual ~User();
     User(string id, string name, string email, string pw);
 
     string getId() const;
@@ -24,5 +25,10 @@ public:
 
     string getPassword() const;
     void setPassword(string password_);
+
+    bool isValidEmail(string email) const;
+
+    bool checkPassword(string pw) const;    
+    virtual void displayInfo() const;      
 };
 

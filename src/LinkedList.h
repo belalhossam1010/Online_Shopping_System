@@ -97,6 +97,19 @@ public:
         return nullptr;
     }
 
+    T* findByEmail(const string& email) {
+        Node<T>* current = head;
+
+        while (current != nullptr) {
+            if (current->data.getEmail() == email) {
+                return &(current->data);
+            }
+            current = current->next;
+        }
+
+        return nullptr;
+    }
+
     void clear(){
         Node<T>* current = head;
 

@@ -1,42 +1,40 @@
-#include "LinkedList.h"
+#pragma once
 #include <iostream>
+#include <string>
 
 using namespace std;
 
-
 class Product {
 private:
-	string id;
-	string name;
-	double price;
-	int stock;
-	string category;
-	string description;
+    string id;
+    string name;
+    double price;
+    int stock;
+    string category;
+    string description;
 
 public:
-	Product();
+    Product();
+    Product(string id, string name, double price, int stock, string cat, string desc);
 
-	Product(string id, string name, double price, int stock, string cat, string desc);
+    // Setters
+    void setID(string id);
+    void setName(string name);
+    void setPrice(double price);
+    void setStock(int stock);
+    void setCategory(string cat);
+    void setDescription(string desc);
 
-	//Setters
-	void setID(string id);
-	void setName(string name);
-	void setPrice(double price);
-	void setStock(int stock);
-	void setCategory(string cat);
-	void setDescription(string desc);
-	//Getters
-	string getID() { return ID; }
-	string getName() { return Name; }
-	double getPrice() { return price; }
-	int getStock() { return stock; }
-	string getCategory() { return category; }
-	string getDescription() { return description; }
+    // Getters
+    string getID();
+    string getName();
+    double getPrice();
+    int getStock();
+    string getCategory();
+    string getDescription();
 
-
-	bool hasStock(int qty);
-	bool decreaseStock(int qty);
-	void increaseStock(int qty);
-	void displayProduct();
-
+    bool hasStock(int qty);
+    bool decreaseStock(int qty);
+    void increaseStock(int qty);
+    void displayProduct();
 };

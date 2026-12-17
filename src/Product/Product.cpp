@@ -1,22 +1,13 @@
 #include "LinkedList.h"
 #include <iostream>
+#include<string>
+#include"Product.h"
 
 using namespace std;
 
-
-class Product {
-private:
-	string id;
-	string name;
-	double price;
-	int stock;
-	string category;
-	string description;
-
-public:
-	Product();
+	Product::Product() {}
 	
-	Product(string id, string name, double price, int stock, string cat, string desc) {
+	Product::Product(string id, string name, double price, int stock, string cat, string desc) {
 		this->id = id;
 		this->name = name;
 		this->price = price;
@@ -26,42 +17,43 @@ public:
 	}
 
 	//Setters
-	void setID(string id) { this->ID = id; }
-	void setName(string name) { this->Name = name; }
-	void setPrice(double price) { this->price = price; }
-	void setStock(int stock) { this->stock = stock; }
-	void setCategory(string cat) { this->category = cat; }
-	void setDescription(string desc) { this->description = desc; }
+	void Product::setID(string id) { this->id = id; }
+	void Product::setName(string name) { this->name = name; }
+	void Product::setPrice(double price) { this->price = price; }
+	void Product::setStock(int stock) { this->stock = stock; }
+	void Product::setCategory(string cat) { this->category = cat; }
+	void Product::setDescription(string desc) { this->description = desc; }
 	//Getters
-	string getID() { return ID; }
-	string getName() { return Name; }
-	double getPrice() { return price; }
-	int getStock() { return stock; }
-	string getCategory() { return category; }
-	string getDescription() { return description; }
+	string Product::getID() { return id; }
+	string Product::getName() { return name; }
+	double Product::getPrice() { return price; }
+	int Product::getStock() { return stock; }
+	string Product::getCategory() { return category; }
+	string Product::getDescription() { return description; }
 
 
-	bool hasStock(int qty) {
+	bool Product::hasStock(int qty) {
 		if (qty <= stock) {
-			return true
+			return true;
 		}
 		else {
 			return false;
 		}
 	}
 
-	bool decreaseStock(int qty) {
+	bool Product::decreaseStock(int qty) {
 		if (qty > stock) {
 			return false;
 		}
 		else {
 			stock = stock - qty;
+			return true;
 		}
 	}
-	void increaseStock(int qty) {
+	void Product::increaseStock(int qty) {
 		stock = stock + qty;
 	}
-	void displayProduct() {
+	void Product::displayProduct() {
 		cout << " -----------------------------------------------------------------------";
 		cout << "|                                                                        |";
 		cout << "      Product Details ";
@@ -72,5 +64,3 @@ public:
 		cout << "Category :" << category << "\n";
 		cout << "Description" << description << "\n";
 	}
-
-};

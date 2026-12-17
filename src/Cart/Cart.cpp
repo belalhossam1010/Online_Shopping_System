@@ -3,22 +3,26 @@
 #include "LinkedList.h"
 #include "Product.h"
 #include <iomanip>
-
+#include"Cart.h"
+#include"ProductManager.h"
 
 using namespace std;
-
-class Cart {
-private:
-	LinkedList<CartItem>items;
-public:
-	bool isEmpty() {
+	bool Cart::isEmpty() {
 		return items.isEmpty();
 	}
-	void clearCart() {
+	void Cart::clearCart(ProductManager& pm) {
+		Node<CartItem>* curr = items.getHead();
+		while (curr != nullptr) {
+			Product* p = pm.findProduct(curr->data.getProductId());
+			if (p != nullptr) {
+				p->increaseStock(curr->data.getQuantity());
+			}
+			curr = curr->next;
+		}
 		items.clear();
 		cout << "Cart cleared successfully !";
 	}
-	bool addItem(Product*product,int qty) {
+	bool Cart::addItem(Product*product,int qty) {
 		if (items.findById(product->getID())!=nullptr) {//This item is already added to the cart before so you will update it 
 			CartItem* cartitem = items.findById(product->getID());
 			if (product->hasStock(qty)) {
@@ -40,7 +44,7 @@ public:
 		}
 		return false;
 	}
-	void viewCart() {
+	void Cart::viewCart() {
 		if (items.isEmpty()) {
 			cout << "\n[ Your cart is empty. ]\n\n";
 			return;
@@ -72,7 +76,7 @@ public:
 		cout << right << setw(52) << "TOTAL: $" << calculateTotal() << "\n";
 		cout << "===================================================================\n\n";
 	}
-	double calculateTotal() {
+	double Cart::calculateTotal() {
 		if (items.isEmpty()) {
 			return 0;
 		}
@@ -87,10 +91,16 @@ public:
 		}
 
 	}
-	bool removeItem(string productId) {
-		Node<CartItem>*curr=items.findByID(productId)
-		//waiting for my product manager to update quantity
-		//curr->data.increaseStock(curr.data)
+	bool Cart::removeItem(string productId, ProductManager& pm) {
+		CartItem* curr = items.findById(productId);
+		if (curr == nullptr) {
+			return false; // Item not in cart
+		}
+
+		Product* p = pm.findProduct(productId);
+		if (p != nullptr) {
+			p->increaseStock(curr->getQuantity());
+		}
+
 		return items.removeById(productId);
 	}
-};

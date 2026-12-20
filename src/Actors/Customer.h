@@ -18,6 +18,6 @@ public:
     string getAddress() const;
     void setAddress(string address_);
 
-    bool isValidPhone() const;
+    bool isValidPhone(string) const;
     void displayInfo() const override;
 }; 

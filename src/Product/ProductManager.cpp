@@ -37,20 +37,20 @@ ProductManager::ProductManager() {}
 		cout << "\n===================================================================\n";
 		cout << "| " << setw(33) << "In Stock Products" << setw(33) << "|\n";
 		cout << "\n===================================================================\n";
-		for (int i = 0;i < product.size();i++) {
+		for (int i = 0;i < product.getSize();i++) {
 			if (curr->data.getStock() > 0) {
 				curr->data.displayProduct();
 			}
 			curr = curr->next;
 		}
 	}
-	void ProductManager::lowStockReport(int thresold) {
+	void ProductManager::lowStockReport(int threshold) {
 		Node<Product>* curr = product.getHead();
 		cout << "\n===================================================================\n";
 		cout << "| " << setw(33) << "Low Stock Products" << setw(33) << "|\n";
 		cout << "\n===================================================================\n";
-		for (int i = 0;i < product.size();i++) {
-			if (curr->data.getStock() < thresold) {
+		for (int i = 0;i < product.getSize();i++) {
+			if (curr->data.getStock() < threshold) {
 				curr->data.displayProduct();
 			}
 			curr = curr->next;
@@ -61,7 +61,7 @@ ProductManager::ProductManager() {}
 		cout << "\n===================================================================\n";
 		cout << "| " << setw(33) << "All Products" << setw(33) << "|\n";
 		cout << "\n===================================================================\n";
-		for (int i = 0;i < product.size();i++) {
+		for (int i = 0;i < product.getSize();i++) {
 			curr->data.displayProduct();
 			curr = curr->next;
 		}
@@ -71,7 +71,7 @@ ProductManager::ProductManager() {}
 		cout << "\n===================================================================\n";
 		cout << "| " << setw(25) <<cat<< "category items" << setw(25) << "|\n";
 		cout << "\n===================================================================\n";
-		for (int i = 0;i < product.size();i++) {
+		for (int i = 0;i < product.getSize();i++) {
 			if (curr->data.getCategory()== cat) {
 				curr->data.displayProduct();
 			}

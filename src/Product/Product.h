@@ -26,7 +26,7 @@ public:
     void setDescription(string desc);
 
     // Getters
-    string getID();
+    string getId();
     string getName();
     double getPrice();
     int getStock();

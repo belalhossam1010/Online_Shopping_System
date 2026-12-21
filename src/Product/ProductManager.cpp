@@ -78,3 +78,23 @@ ProductManager::ProductManager() {}
 			curr = curr->next;
 		}
 	}
+
+	//Added by khaled
+	
+	// Adds a product loaded from the file (keeps its existing ID)
+void ProductManager::addProduct(const Product& p) {
+    product.insertTail(p);
+}
+
+// Gives FileManager read-only access to the list for saving
+const LinkedList<Product>& ProductManager::getProducts() const {
+    return product;
+}
+
+int ProductManager::getNextProductNum() const {
+    return nextProductNum;
+}
+
+void ProductManager::setNextProductNum(int n) {
+    nextProductNum = n;
+}

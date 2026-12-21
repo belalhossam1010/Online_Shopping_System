@@ -35,7 +35,7 @@ void Order::setTrackingRef(string ref) { this->trackingRef = ref; }
 
 // Getters
 string Order::getOrderId() const { return orderId; }
-string Order::getid() const { return orderId; }
+string Order::getId() const { return orderId; }
 string Order::getCustomerId() const { return customerId; }
 string Order::getOrderDate() const { return orderDate; }
 string Order::getDeliveryDate() const { return deliveryDate; }

@@ -1,58 +1,52 @@
 #include "User.h"
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
-class User {
-protected :
-    string id;
-    string name;
-    string email;
-    string password;
+User::User(){}
 
-public :
-    User(){}
-    User(string id, string name, string email , string pw){
-        this->id = id;
-        this->name = name;
-        this->email = email;
-        this->password = pw;
-    }
+User::~User(){}
 
-    string getId() const { return id; }
-    void setId( string id_) { id = id_; }
+User::User(string id, string name, string email , string pw){
+    this->id = id;
+    this->name = name;
+    this->email = email;
+    this->password = pw;
+}
 
-    string getName() const { return name; }
-    void setName( string name_) { name = name_; }
+string User::getId() const { return id; }
+void User::setId( string id_) { id = id_; }
 
-    void setEmail( string email_) { email = email_; }
-    string getEmail() const { return email; }
+string User::getName() const { return name; }
+void User::setName( string name_) { name = name_; }
 
-    string getPassword() const { return password; }
-    void setPassword( string password_) { password = password_; }
+void User::setEmail( string email_) { email = email_; }
+string User::getEmail() const { return email; }
 
-    bool checkPassword(string pw) const{
-        return pw == password;
-    }
+string User::getPassword() const { return password; }
+void User::setPassword( string password_) { password = password_; }
 
-    bool isValidEmail(string email)const{
-        // npos yaany "not found" , da a special type of return value of find()
+bool User::checkPassword(string pw) const{
+    return pw == password;
+}
 
-        if(email.find(' ') != string::npos ) return false; // no spaces
+bool User::isValidEmail(string email)const{
+    // npos yaany "not found" , da a special type of return value of find()
 
-        // size_t howa integer type that cant be negative
-        size_t at = email.find('@');
-        if(at == string::npos || at == 0) return false;
-        if (email.rfind('@') != at) return false;  // only one @
+    if(email.find(' ') != string::npos ) return false; // no spaces
 
-        if(email.find('.', at + 1) == string::npos) return false;
-        if(email[at+1] == '.' || email.back() == '.') return false;
+    // size_t howa integer type that cant be negative
+    size_t at = email.find('@');
+    if(at == string::npos || at == 0) return false;
+    if (email.rfind('@') != at) return false;  // only one @
 
-        return true;
-    }
+    if(email.find('.', at + 1) == string::npos) return false;
+    if(email[at+1] == '.' || email.back() == '.') return false;
 
-    void displayInfo() const{
-        cout << "ID : " << id << endl;
-        cout << "Name : "<< name << endl;
-        cout << "Email : "<< email << endl;
-    }
-};
+    return true;
+}
+
+void User::displayInfo() const{
+    cout << "ID : " << id << endl;
+    cout << "Name : "<< name << endl;
+    cout << "Email : "<< email << endl;
+}

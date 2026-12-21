@@ -1,124 +1,108 @@
-#include <bits/stdc++.h>
-#include "Actors/Customer.h"
-#include "Actors/Admin.h"
-#include "LinkedList.h"
-
-
+#include "UserManager.h"
+#include <iostream>
 using namespace std;
 
-class  UserManager {
-private :
-    LinkedList<Customer> customers;
-    LinkedList<Admin> admins;
-    int nextCustomerNum = 2001;
-    int nextAdminNum= 1001;
+// (The constructor is "= default" in UserManager.h, so it isn't written here.)
 
+void UserManager::addCustomer(const Customer& c) { 
+    customers.insertTail(c); 
+}
+void UserManager::addAdmin(const Admin& a){ 
+    admins.insertTail(a); 
+}
+int UserManager::getNextCustomerNum() const { 
+    return nextCustomerNum; 
+}
+void UserManager::setNextCustomerNum(int n) { 
+    nextCustomerNum = n; 
+}
 
-public :
+int UserManager::getNextAdminNum() const {
+    return nextAdminNum;
+}
 
-    UserManager(){}
+void UserManager::setNextAdminNum(int n){
+    nextAdminNum = n;
+}
 
-    void addCustomer(const Customer& c) { 
-        customers.insertTail(c); 
+const LinkedList<Customer>& UserManager::getCustomers() const {
+    return customers; 
+}
+
+const LinkedList<Admin>& UserManager::getAdmins() const {
+    return admins; 
+}
+
+bool UserManager::isEmailUnique(string email){
+    Customer* customer = customers.findByEmail(email);
+    Admin* admin = admins.findByEmail(email);
+    if( customer == nullptr && admin == nullptr){
+        return true;
     }
-    void addAdmin(const Admin& a){ 
-        admins.insertTail(a); 
+    return false;
+}
+
+Customer* UserManager::registerCustomer(string name, string email 
+    , string pw , string phone , string addr) {
+
+    Customer customer;
+
+    if(name.empty() || addr.empty() || pw.length() < 6){
+        return nullptr;
     }
-    int getNextCustomerNum() const { 
-        return nextCustomerNum; 
+    if (!customer.isValidEmail(email) || !isEmailUnique(email)){
+        return nullptr;
     }
-    void setNextCustomerNum(int n) { 
-        nextCustomerNum = n; 
-    }
-
-    int getNextAdminNum(){
-        return nextAdminNum;
-    }
-
-    void setNextAdminNum(int n){
-        nextAdminNum = n;
-    }
-
-    const LinkedList<Customer>& getCustomers() const {
-        return customers; 
-    }
-
-    const LinkedList<Admin>& getAdmins() const {
-        return admins; 
-    }
-    
-    bool isEmailUnique(string email){
-        Customer* customer = customers.findByEmail(email);
-        Admin* admin = admins.findByEmail(email);
-        if( customer == nullptr && admin == nullptr){
-            return true;
-        }
-        return false;
-    }
-
-    Customer* registerCustomer(string name, string email 
-        , string pw , string phone , string addr) {
-
-        Customer customer;
-
-        if(name.empty() || addr.empty() || pw.length() < 6){
-            return nullptr;
-        }
-        if (!customer.isValidEmail(email) || !isEmailUnique(email)){
-            return nullptr;
-        }
-        if(!customer.isValidPhone(phone)){
-            return nullptr;
-        }
-
-        string newId = "C" + to_string(nextCustomerNum);
-        customer.setId(newId );
-        customer.setName(name);
-        customer.setEmail(email);
-        customer.setPassword(pw);
-        customer.setPhone(phone);
-        customer.setAddress(addr);
-
-        customers.insertTail(customer);
-        nextCustomerNum++;
-
-        return customers.findById(newId);
-    }
-
-    Customer* findCustomerById(string id){
-       return customers.findById(id);
-    }
-
-    Customer* findCustomerByEmail(string email){
-       return customers.findByEmail(email);
-    }
-
-    Customer* signInCustomer(string email , string pw){
-        Customer* customer = findCustomerByEmail(email);
-
-        if (customer != nullptr && customer->checkPassword(pw)){
-            return customer;
-        }
-            
+    if(!customer.isValidPhone(phone)){
         return nullptr;
     }
 
-    Admin* findAdminById(string id){
-       return admins.findById(id);
+    string newId = "C" + to_string(nextCustomerNum);
+    customer.setId(newId );
+    customer.setName(name);
+    customer.setEmail(email);
+    customer.setPassword(pw);
+    customer.setPhone(phone);
+    customer.setAddress(addr);
+
+    customers.insertTail(customer);
+    nextCustomerNum++;
+
+    return customers.findById(newId);
+}
+
+Customer* UserManager::findCustomerById(string id){
+   return customers.findById(id);
+}
+
+Customer* UserManager::findCustomerByEmail(string email){
+   return customers.findByEmail(email);
+}
+
+Customer* UserManager::signInCustomer(string email , string pw){
+    Customer* customer = findCustomerByEmail(email);
+
+    if (customer != nullptr && customer->checkPassword(pw)){
+        return customer;
     }
+        
+    return nullptr;
+}
 
-    Admin* findAdminByEmail(string email){
-       return admins.findByEmail(email);
+Admin* UserManager::findAdminById(string id){
+   return admins.findById(id);
+}
+
+Admin* UserManager::findAdminByEmail(string email){
+   return admins.findByEmail(email);
+}
+
+Admin* UserManager::signInAdmin(string email , string pw){
+    Admin* admin = findAdminByEmail(email);
+
+    if (admin != nullptr && admin->checkPassword(pw)){
+        return admin;
     }
-
-    Admin* signInAdmin(string email , string pw){
-        Admin* admin = findAdminByEmail(email);
-
-        if (admin != nullptr && admin->checkPassword(pw)){
-            return admin;
-        }
-            
-        return nullptr;
-    }
-
-};
+        
+    return nullptr;
+}

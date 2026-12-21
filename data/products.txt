@@ -1,0 +1,12 @@
+P5101|Laptop bag|13|12|Bags|Padded laptop bag
+P5102|Water bottle|16|19|Kitchen|1L reusable bottle
+P5103|Desk lamp|19|26|Office|LED desk lamp
+P5104|Wireless mouse|22|9|Electronics|2.4GHz wireless mouse
+P5105|Notebook|25|16|Stationery|A5 lined notebook
+P5106|Headphones|28|23|Electronics|Over-ear headphones
+P5107|Backpack|31|6|Bags|School backpack
+P5108|Phone stand|34|13|Office|Adjustable phone stand
+P5109|USB hub|37|20|Electronics|4-port USB hub
+P5110|Travel mug|40|27|Kitchen|Insulated travel mug
+P5111|Desk organizer|43|10|Office|Wooden desk organizer
+P5112|Keyboard|46|17|Electronics|Full-size keyboard

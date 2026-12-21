@@ -1,0 +1,4 @@
+C|C5101|Customer One|one@test.com|pass123|01012345678|Cairo
+C|C5102|Customer Two|two@test.com|pass123|01112345678|Giza
+C|C5103|Customer Three|three@test.com|pass123|01212345678|Alexandria
+A|A1001|Admin|admin@shop.com|admin123

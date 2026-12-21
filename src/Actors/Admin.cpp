@@ -1,14 +1,13 @@
-#include <string>
-#include <User.h>
+#include "Admin.h"
+#include <iostream>
 using namespace std;
 
-class Admin : public User{
-public :
+Admin::Admin(){}
 
-    Admin(){}
-    Admin(string id , string name , string email , string pw): User(id,name,email,pw) {};
-    
-    void displayInfo() const override{
-        User::displayInfo();
-    }
-};
+Admin::~Admin(){}
+
+Admin::Admin(string id , string name , string email , string pw): User(id,name,email,pw) {}
+
+void Admin::displayInfo() const{
+    User::displayInfo();
+}

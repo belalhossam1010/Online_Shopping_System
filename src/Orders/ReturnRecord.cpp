@@ -37,6 +37,7 @@ void ReturnRecord::setRefundValue(double refund) { this->refundValue = refund; }
 // Getters
 string ReturnRecord::getReturnId() const { return returnId; }
 string ReturnRecord::getOrderId() const { return orderId; }
+string ReturnRecord::getId() const { return returnId; }
 string ReturnRecord::getCustomerId() const { return customerId; }
 string ReturnRecord::getProductId() const { return productId; }
 int ReturnRecord::getQuantity() const { return quantity; }

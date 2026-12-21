@@ -35,6 +35,7 @@ public:
 
     // Getters
     string getOrderId() const;
+    string getId() const;
     string getCustomerId() const;
     string getOrderDate() const;
     string getDeliveryDate() const;

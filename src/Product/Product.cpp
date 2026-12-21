@@ -24,7 +24,7 @@ using namespace std;
 	void Product::setCategory(string cat) { this->category = cat; }
 	void Product::setDescription(string desc) { this->description = desc; }
 	//Getters
-	string Product::getID() { return id; }
+	string Product::getId() { return id; }
 	string Product::getName() { return name; }
 	double Product::getPrice() { return price; }
 	int Product::getStock() { return stock; }

@@ -1,5 +1,6 @@
+#pragma once
 #include <string>
-#include <User.h>
+#include "User.h"
 using namespace std;
 
 class Admin : public User{

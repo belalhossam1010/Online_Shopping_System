@@ -146,3 +146,12 @@ LinkedList<Order>& OrderManager::getOrders() {
 LinkedList<ReturnRecord>& OrderManager::getReturns() {
     return returns;
 }
+
+int OrderManager::getNextOrderNum() const { return nextOrderNum; }
+void OrderManager::setNextOrderNum(int n) { nextOrderNum = n; }
+
+int OrderManager::getNextTrackingNum() const { return nextTrackingNum; }
+void OrderManager::setNextTrackingNum(int n) { nextTrackingNum = n; }
+
+int OrderManager::getNextReturnNum() const { return nextReturnNum; }
+void OrderManager::setNextReturnNum(int n) { nextReturnNum = n; }

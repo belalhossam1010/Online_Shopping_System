@@ -18,4 +18,5 @@ public:
     void viewCart();
     double calculateTotal();
     bool removeItem(string productId, ProductManager& pm);
+    LinkedList<CartItem>& getItems() { return items; }
 };

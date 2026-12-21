@@ -28,6 +28,7 @@ public:
 
     // Getters
     string getReturnId() const;
+    string getid() const;
     string getOrderId() const;
     string getCustomerId() const;
     string getProductId() const;

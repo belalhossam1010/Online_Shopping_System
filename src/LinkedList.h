@@ -33,6 +33,31 @@ public:
         clear();
     }
 
+    LinkedList(const LinkedList<T>& other) {
+    head = nullptr;
+    tail = nullptr;
+    size = 0;
+    Node<T>* cur = other.head;
+    while (cur != nullptr) {
+        insertTail(cur->data);
+        cur = cur->next;
+    }
+}
+
+LinkedList<T>& operator=(const LinkedList<T>& other) {
+    if (this == &other) {
+        return *this;
+    }
+    clear();
+    Node<T>* cur = other.head;
+    while (cur != nullptr) {
+        insertTail(cur->data);
+        cur = cur->next;
+    }
+    return *this;
+}
+
+
     
     void insertTail(const T& item) {
         Node<T>* newNode = new Node<T>(item);

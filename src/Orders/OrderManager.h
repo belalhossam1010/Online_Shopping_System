@@ -38,4 +38,12 @@ public:
 
     LinkedList<Order>& getOrders();
     LinkedList<ReturnRecord>& getReturns();
+
+    // For FileManager: save/restore the ID counters
+    int getNextOrderNum() const;
+    void setNextOrderNum(int n);
+    int getNextTrackingNum() const;
+    void setNextTrackingNum(int n);
+    int getNextReturnNum() const;
+    void setNextReturnNum(int n);
 };

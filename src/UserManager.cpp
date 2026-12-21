@@ -1,4 +1,3 @@
-#pragma once
 #include <bits/stdc++.h>
 #include "Actors/Customer.h"
 #include "Actors/Admin.h"

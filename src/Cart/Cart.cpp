@@ -23,8 +23,8 @@ using namespace std;
 		cout << "Cart cleared successfully !";
 	}
 	bool Cart::addItem(Product*product,int qty) {
-		if (items.findById(product->getID())!=nullptr) {//This item is already added to the cart before so you will update it 
-			CartItem* cartitem = items.findById(product->getID());
+		if (items.findById(product->getId())!=nullptr) {//This item is already added to the cart before so you will update it 
+			CartItem* cartitem = items.findById(product->getId());
 			if (product->hasStock(qty)) {
 				product->decreaseStock(qty);
 				cartitem->setQuantity(cartitem->getQuantity() + qty);//updating the quantity in cart
@@ -35,7 +35,7 @@ using namespace std;
 		if (product->hasStock(qty)) {
 			product->decreaseStock(qty);
 			CartItem cartitem;
-			cartitem.setProductId(product->getID());
+			cartitem.setProductId(product->getId());
 			cartitem.setProductName(product->getName());
 			cartitem.setUnitPrice(product->getPrice());
 			cartitem.setQuantity(qty);

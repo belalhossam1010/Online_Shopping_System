@@ -131,14 +131,15 @@ void Menu::showCustomerMenu() {
     while (true) {
         printHeader("CUSTOMER MENU");
         cout << "1. Display products\n"
-             << "2. Add product to cart\n"
-             << "3. View / edit cart\n"
-             << "4. Checkout\n"
-             << "5. Return a product\n"
-             << "6. Display my receipts\n"
-             << "7. Track an order\n"
-             << "0. Log out\n";
-        int choice = readInt("Choose: ", 0, 7);
+            << "2. Add product to cart\n"
+            << "3. View / edit cart\n"
+            << "4. Checkout\n"
+            << "5. Return a product\n"
+            << "6. Display my receipts\n"
+            << "7. Track an order\n"
+            << "8. Display product by category\n"
+            << "0. Log out\n";
+        int choice = readInt("Choose: ", 0, 8);
 
         switch (choice) {
             case 1: productMNGR.displayAvailable(); break;   // only stock > 0
@@ -148,6 +149,11 @@ void Menu::showCustomerMenu() {
             case 5: handleReturn();                 break;
             case 6: orderMNGR.displayCustomerReceipts(currentCustomer->getId()); break;
             case 7: handleTrackOrder();             break;
+            case 8: {
+                string cat = readText("Category: ");
+                productMNGR.displayByCategory(cat);
+                break;
+            }
             case 0:
                 handleCustomerLogout();
                 return;                             // back to the main menu
@@ -250,8 +256,9 @@ void Menu::showAdminMenu() {
              << "5. Low-stock report\n"
              << "6. Customer order report\n"
              << "7. Update order status\n"
+            << "8. Display product by category\n"
              << "0. Log out\n";
-        int choice = readInt("Choose: ", 0, 7);
+        int choice = readInt("Choose: ", 0, 8);
 
         switch (choice) {
             case 1: productMNGR.displayAll();      break;   // kaman it checks law stock = 0
@@ -261,6 +268,11 @@ void Menu::showAdminMenu() {
             case 5: handleLowStockReport();        break;
             case 6: handleCustomerOrderReport();   break;
             case 7: handleUpdateOrderStatus();     break;
+            case 8: {
+                string cat = readText("Category: ");
+                productMNGR.displayByCategory(cat);
+                break;
+            }
             case 0:
                 currentAdmin = nullptr;
                 cout << "\nLogged out.\n";

@@ -102,11 +102,16 @@ bool OrderManager::processReturn(string custId, string orderId, string prodId, i
 
 void OrderManager::displayCustomerReceipts(string custId) {
     Node<Order>* cur = orders.getHead();
+    bool found = false;
     while (cur != nullptr) {
         if (cur->data.getCustomerId() == custId) {
             cur->data.displayReceipt(returns);
+            found = true;
         }
         cur = cur->next;
+    }
+    if (!found) {
+        cout << "No receipts found yet.\n";
     }
 }
 

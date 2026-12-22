@@ -46,6 +46,7 @@ private:
     void handleLowStockReport();
     void handleCustomerOrderReport();
     void handleUpdateOrderStatus();
+    void handleDisplayAllOrders();
 
     //helpers
     void printHeader(const string& title);

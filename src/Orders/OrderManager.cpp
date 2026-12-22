@@ -1,4 +1,5 @@
 #include "OrderManager.h"
+#include <iomanip>
 
 OrderManager::OrderManager() {
     nextOrderNum = 5101;
@@ -55,16 +56,22 @@ Order* OrderManager::placeOrder(string custId, Cart& cart, ProductManager& pm) {
     return findOrder(id);
 }
 
+
+
 bool OrderManager::updateOrderStatus(string orderId) {
     Order* order = findOrder(orderId);
     if (order == nullptr) {
         cout << "No order " << orderId << "." << endl;
         return false;
     }
+
+    cout << "Order " << orderId << " is currently " << statusToString(order->getStatus()) << endl;
+
     if (!order->advanceStatus(getToday())) {
-        cout << "Cannot move this order forward." << endl;
+        cout << "It is already Delivered, there is nothing after that." << endl;
         return false;
     }
+
     cout << "Order " << orderId << " is now " << statusToString(order->getStatus()) << endl;
     return true;
 }
@@ -160,3 +167,31 @@ void OrderManager::setNextTrackingNum(int n) { nextTrackingNum = n; }
 
 int OrderManager::getNextReturnNum() const { return nextReturnNum; }
 void OrderManager::setNextReturnNum(int n) { nextReturnNum = n; }
+void OrderManager::displayAllOrders() {
+    if (orders.isEmpty()) {
+        cout << "\n[ No orders yet. ]\n\n";
+        return;
+    }
+
+    cout << "\n===================================================================\n";
+    cout << left
+        << setw(8) << "Order"
+        << setw(10) << "Customer"
+        << setw(14) << "Status"
+        << setw(14) << "Tracking"
+        << setw(10) << "Total" << "\n";
+    cout << "-------------------------------------------------------------------\n";
+
+    cout << fixed << setprecision(2);
+    Node<Order>* cur = orders.getHead();
+    while (cur != nullptr) {
+        cout << left
+            << setw(8) << cur->data.getOrderId()
+            << setw(10) << cur->data.getCustomerId()
+            << setw(14) << statusToString(cur->data.getStatus())
+            << setw(14) << cur->data.getTrackingRef()
+            << "$" << cur->data.getGrandTotal() << "\n";
+        cur = cur->next;
+    }
+    cout << "===================================================================\n\n";
+}

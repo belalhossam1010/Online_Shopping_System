@@ -254,21 +254,23 @@ void Menu::showAdminMenu() {
              << "3. Adjust product\n"
              << "4. Delete product\n"
              << "5. Low-stock report\n"
-             << "6. Customer order report\n"
-             << "7. Update order status\n"
-            << "8. Display product by category\n"
+             << "6. Display all orders\n"
+             << "7. Customer order report\n"
+             << "8. Update order status\n"
+             << "9. Display product by category\n"
              << "0. Log out\n";
-        int choice = readInt("Choose: ", 0, 8);
+        int choice = readInt("Choose: ", 0, 9);
 
         switch (choice) {
-            case 1: productMNGR.displayAll();      break;   // kaman it checks law stock = 0
+            case 1: productMNGR.displayAll();      break;
             case 2: handleAddProduct();            break;
             case 3: handleAdjustProduct();         break;
             case 4: handleDeleteProduct();         break;
             case 5: handleLowStockReport();        break;
-            case 6: handleCustomerOrderReport();   break;
-            case 7: handleUpdateOrderStatus();     break;
-            case 8: {
+            case 6: handleDisplayAllOrders();      break;
+            case 7: handleCustomerOrderReport();   break;
+            case 8: handleUpdateOrderStatus();     break;
+            case 9: {
                 string cat = readText("Category: ");
                 productMNGR.displayByCategory(cat);
                 break;
@@ -353,11 +355,15 @@ void Menu::handleCustomerOrderReport() {
 }
 
 void Menu::handleUpdateOrderStatus() {
+    orderMNGR.displayAllOrders();
+
     string orderId = readText("Order ID: ");
-    // Moves the order one step ( placed -> processing -> shipped -> delivered )
-    // updateOrderStatus prints the new status or the error itself
     if (orderMNGR.updateOrderStatus(orderId))
         save();
+}
+
+void Menu::handleDisplayAllOrders() {
+    orderMNGR.displayAllOrders();
 }
 
 

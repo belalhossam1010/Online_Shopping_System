@@ -13,6 +13,13 @@ private:
 public:
     ProductManager();
 
+    // For FileManager (loading and saving) - added by khaled
+    void addProduct(const Product& p);
+    const LinkedList<Product>& getProducts() const;
+    int getNextProductNum() const;
+    void setNextProductNum(int n);
+
+
     Product* addproduct(string name, double price, int stock, string cat, string desc);
     bool adjustProduct(string id, string name, double price, int stock, string cat, string desc);
     bool deleteProduct(string id);

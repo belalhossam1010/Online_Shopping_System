@@ -4,6 +4,7 @@
 #include "Utils.h"
 #include <iomanip>
 #include "ProductManager.h"
+#include <cctype>
 
 using namespace std;
 
@@ -67,14 +68,48 @@ ProductManager::ProductManager() {}
 		}
 	}
 	void ProductManager::displayByCategory(string cat) {
+		string searchCat = cat;
+		for (int i = 0; i < searchCat.length(); i++) {
+			searchCat[i] = tolower(static_cast<unsigned char>(searchCat[i]));
+		}
 		Node<Product>* curr = product.getHead();
+		bool found = false;
 		cout << "\n===================================================================\n";
-		cout << "| " << setw(25) <<cat<< "category items" << setw(25) << "|\n";
-		cout << "\n===================================================================\n";
-		for (int i = 0;i < product.getSize();i++) {
-			if (curr->data.getCategory()== cat) {
+		cout << "| " << setw(25) << cat << " category items" << setw(25) << " |\n";
+		cout << "===================================================================\n";
+		for (int i = 0; i < product.getSize(); i++) {
+			string itemCat = curr->data.getCategory();
+			for (int j = 0; j < itemCat.length(); j++) {
+				itemCat[j] = tolower(static_cast<unsigned char>(itemCat[j]));
+			}
+
+			if (itemCat == searchCat) {
 				curr->data.displayProduct();
+				found = true;
 			}
 			curr = curr->next;
 		}
+		if (!found) {
+			cout << "Category '" << cat << "' not found.\n";
+		}
 	}
+
+	//Added by khaled
+	
+	// Adds a product loaded from the file (keeps its existing ID)
+void ProductManager::addProduct(const Product& p) {
+    product.insertTail(p);
+}
+
+// Gives FileManager read-only access to the list for saving
+const LinkedList<Product>& ProductManager::getProducts() const {
+    return product;
+}
+
+int ProductManager::getNextProductNum() const {
+    return nextProductNum;
+}
+
+void ProductManager::setNextProductNum(int n) {
+    nextProductNum = n;
+}

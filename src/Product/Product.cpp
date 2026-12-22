@@ -54,13 +54,13 @@ using namespace std;
 		stock = stock + qty;
 	}
 	void Product::displayProduct() {
-		cout << " -----------------------------------------------------------------------";
-		cout << "|                                                                        |";
-		cout << "      Product Details ";
 		cout << "------------------------------------------------------------------------\n";
-		cout << "Product ID :" << id << "\n";
-		cout << "Name :" << name << "\n";
-		cout << "Price :" << price<<"\n";
-		cout << "Category :" << category << "\n";
-		cout << "Description" << description << "\n";
+		cout << "|                           Product Details                            |\n";
+		cout << "------------------------------------------------------------------------\n";
+		cout << "Product ID  : " << id << "\n";
+		cout << "Name        : " << name << "\n";
+		cout << "Price       : " << price << "\n";
+		cout << "Category    : " << category << "\n";
+		cout << "Description : " << description << "\n";
+		cout << "------------------------------------------------------------------------\n";
 	}

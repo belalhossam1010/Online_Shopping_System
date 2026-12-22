@@ -35,6 +35,7 @@ public:
     void displayCustomerReceipts(string custId);
     void trackOrder(string custId, string orderId);
     void customerOrderReport(string custId);
+    void displayAllOrders();
 
     LinkedList<Order>& getOrders();
     LinkedList<ReturnRecord>& getReturns();
